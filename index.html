@@ -4,147 +4,180 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MODFORGE.AI — Create Without Limits</title>
+<title>MODFORGE.AI — AI Mod Creator</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{background:#080a10;color:#fff;font-family:Arial,sans-serif}
-nav{height:78px;display:flex;align-items:center;justify-content:space-between;padding:0 8%;border-bottom:1px solid #20232d}
-.logo{font-size:24px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#a855f7}
-nav a{color:#aaa;text-decoration:none;margin:0 14px;font-size:14px}
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#080910;color:#f5f3ff;font-family:Inter,Arial,sans-serif;min-height:100vh}
+nav{height:75px;border-bottom:1px solid #252337;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0c0c16}
+.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
+.logo span{color:#ad65ff}
+nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
 nav a:hover{color:white}
-.btn{background:#a855f7;color:white;padding:13px 22px;border:0;border-radius:8px;font-weight:bold;cursor:pointer}
-.hero{text-align:center;padding:120px 20px 100px;background:radial-gradient(ellipse at 50% 20%,#34145a 0%,#11101d 40%,#080a10 75%)}
-.tag{display:inline-block;border:1px solid #7135a8;color:#d9aaff;padding:9px 16px;border-radius:30px;font-size:12px;margin-bottom:28px}
-h1{font-size:clamp(42px,7vw,76px);font-weight:900;line-height:1.05;letter-spacing:-3px}
-h1 span{color:#b66aff}
-.hero p{color:#aaa;font-size:18px;max-width:580px;margin:25px auto;line-height:1.7}
-.hero .btn{font-size:16px;padding:16px 30px}
-.secondary{background:#171923;border:1px solid #353747;margin-left:10px}
-section{padding:85px 8%}
-.section-title{text-align:center;font-size:36px;margin-bottom:15px}
-.subtitle{text-align:center;color:#9295a5;margin-bottom:45px}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px}
-.feature,.price{background:#11141e;border:1px solid #282c3b;border-radius:14px;padding:28px}
-.feature .emoji{font-size:30px;margin-bottom:20px}
-.feature h3{margin-bottom:12px}
-.feature p{color:#999;line-height:1.6;font-size:14px}
-.generator{max-width:720px;margin:auto;background:#11141e;border:1px solid #343044;border-radius:16px;padding:30px}
-.generator textarea{width:100%;height:130px;background:#090b12;border:1px solid #343747;border-radius:9px;padding:16px;color:white;font-size:15px;resize:vertical;margin:18px 0}
-.generator button{width:100%}
-#result{color:#d8b4fe;margin-top:18px;line-height:1.6}
-.prices{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;max-width:950px;margin:auto}
-.price{text-align:center}
-.price h3{font-size:22px;margin-bottom:18px}
-.amount{font-size:38px;font-weight:900;margin:20px 0}
-.amount small{font-size:14px;color:#999}
-.price p{color:#aaa;margin:13px 0}
-.price .btn{margin-top:20px;width:100%}
-.featured{border-color:#a855f7;box-shadow:0 0 25px #a855f722}
-footer{text-align:center;padding:35px;color:#777;border-top:1px solid #222}
-@media(max-width:600px){nav{padding:0 5%}nav a{margin:0 5px;font-size:12px}.hero{padding:90px 18px}section{padding:65px 6%}h1{letter-spacing:-2px}}
+main{max-width:1100px;margin:auto;padding:65px 22px}
+.heading{text-align:center;margin-bottom:40px}
+.tag{color:#c995ff;font-size:12px;letter-spacing:2px;font-weight:bold}
+h1{font-size:clamp(35px,6vw,55px);margin:15px 0}
+h1 span{color:#b46aff}
+.heading p{color:#999;line-height:1.7}
+.panel{background:#11111d;border:1px solid #302641;border-radius:17px;padding:30px;box-shadow:0 15px 60px #0005}
+label{display:block;color:#d9d2e7;font-size:13px;font-weight:bold;margin:20px 0 9px}
+select,textarea,input{width:100%;background:#090a13;border:1px solid #353247;color:white;border-radius:9px;padding:14px;font-size:14px;outline:none}
+select:focus,textarea:focus,input:focus{border-color:#ad65ff}
+textarea{height:125px;resize:vertical;line-height:1.6}
+.editions,.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
+.choice{background:#0b0c15;border:1px solid #373147;border-radius:11px;padding:18px;cursor:pointer;text-align:left;color:white}
+.choice strong{display:block;font-size:15px;margin-bottom:7px}
+.choice small{color:#999;line-height:1.5}
+.choice.active{border-color:#b46aff;background:#241535;box-shadow:0 0 18px #9b4dff20}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.advanced{display:none;border-top:1px solid #302641;margin-top:25px;padding-top:5px}
+.advanced.show{display:block}
+button.generate{width:100%;margin-top:25px;padding:17px;border:0;border-radius:10px;background:linear-gradient(100deg,#7938d9,#bd69ff);color:white;font-weight:bold;font-size:16px;cursor:pointer}
+button.generate:hover{filter:brightness(1.15)}
+#result{display:none;margin-top:25px;padding:22px;background:#171326;border:1px solid #7044a0;border-radius:12px;line-height:1.7}
+#result h3{color:#c995ff;margin-bottom:10px}
+.note{text-align:center;color:#777;font-size:12px;margin-top:18px}
+footer{text-align:center;color:#777;padding:35px;border-top:1px solid #252337;font-size:13px}
+@media(max-width:600px){nav{padding:0 5%}nav a{margin-left:10px;font-size:12px}.panel{padding:20px}.row{grid-template-columns:1fr}.editions,.modes{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
 <nav>
 <div class="logo">MODFORGE<span>.AI</span></div>
-<div>
-<a href="#features">Features</a>
-<a href="#generator">Create</a>
-<a href="#pricing">Pricing</a>
-</div>
+<div><a href="#creator">Creator</a><a href="#creator">My Mods</a></div>
 </nav>
 
-<header class="hero">
-<div class="tag">✦ THE FUTURE OF MINECRAFT MODDING</div>
-<h1>Your Ideas.<br><span>Your Mods.</span></h1>
-<p>Turn your imagination into Minecraft mods with AI. Create, customize and share your creations without limits.</p>
-<a href="#generator"><button class="btn">Start Creating ↗</button></a>
-<a href="#features"><button class="btn secondary">Explore Features</button></a>
-</header>
+<main>
+<div class="heading">
+<div class="tag">✦ AI-POWERED MINECRAFT CREATION</div>
+<h1>Forge Your <span>Imagination.</span></h1>
+<p>Create Minecraft mods for Java and Bedrock.<br>From a simple idea to an advanced creation.</p>
+</div>
 
-<section id="features">
-<h2 class="section-title">Everything You Need</h2>
-<p class="subtitle">One platform. Endless possibilities.</p>
-<div class="features">
-<div class="feature">
-<div class="emoji">🤖</div>
-<h3>AI Mod Creation</h3>
-<p>Describe your idea and turn it into a mod-building project.</p>
-</div>
-<div class="feature">
-<div class="emoji">⚡</div>
-<h3>Fast Creation</h3>
-<p>Bring your Minecraft ideas to life with a streamlined workflow.</p>
-</div>
-<div class="feature">
-<div class="emoji">🌍</div>
-<h3>Community Library</h3>
-<p>Discover and explore creations from other players.</p>
-</div>
-<div class="feature">
-<div class="emoji">🔒</div>
-<h3>Private Projects</h3>
-<p>Keep your creations private or share them with everyone.</p>
-</div>
-</div>
-</section>
+<div class="panel" id="creator">
+<h2>✦ Create a New Mod</h2>
+<p style="color:#999;font-size:13px;margin-top:8px">First, tell us what kind of Minecraft creation you want.</p>
 
-<section id="generator">
-<h2 class="section-title">Your Next Creation Starts Here</h2>
-<p class="subtitle">Tell us what you want to create.</p>
-<div class="generator">
-<h3>✦ MODFORGE AI GENERATOR</h3>
-<textarea id="idea" placeholder="Example: Create a legendary sword with lightning powers..."></textarea>
-<button class="btn" onclick="generate()">Generate My Mod Idea ↗</button>
+<label>1. Choose your Minecraft edition</label>
+<div class="editions">
+<button class="choice active" onclick="edition('Java',this)">
+<strong>☕ Java Edition</strong><small>Fabric, Forge and NeoForge</small>
+</button>
+<button class="choice" onclick="edition('Bedrock',this)">
+<strong>◆ Bedrock Edition</strong><small>Add-ons and behavior packs</small>
+</button>
+</div>
+
+<label>2. Choose your creation mode</label>
+<div class="modes">
+<button class="choice active" onclick="mode('Simple',this)">
+<strong>⚡ Simple Mode</strong><small>Describe your idea and get started.</small>
+</button>
+<button class="choice" onclick="mode('Advanced',this)">
+<strong>⚙ Advanced Mode</strong><small>Customize your creation in detail.</small>
+</button>
+</div>
+
+<div class="row">
+<div>
+<label>3. Minecraft version</label>
+<select id="version">
+<option>1.21.11</option>
+<option>1.21.10</option>
+<option>1.21.8</option>
+<option>1.21.5</option>
+<option>1.20.1</option>
+</select>
+</div>
+<div>
+<label>4. Mod type</label>
+<select id="type">
+<option>Custom Items</option>
+<option>Weapons and Armor</option>
+<option>Mobs and Bosses</option>
+<option>Blocks and Ores</option>
+<option>Dimensions</option>
+<option>Technology</option>
+<option>World Generation</option>
+<option>Other</option>
+</select>
+</div>
+</div>
+
+<label>5. Describe your mod idea</label>
+<textarea id="idea" placeholder="Example: Create a legendary sword that summons lightning when I hit an enemy..."></textarea>
+
+<div class="advanced" id="advanced">
+<h3 style="margin-top:20px;color:#c995ff">Advanced Customization</h3>
+<div class="row">
+<div><label>Damage</label><input id="damage" type="number" min="0" max="1000" value="20"></div>
+<div><label>Rarity</label><select id="rarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select></div>
+<div><label>Special ability</label><select id="ability"><option>None</option><option>Lightning</option><option>Fire</option><option>Teleportation</option><option>Healing</option><option>Explosion</option></select></div>
+<div><label>Project visibility</label><select id="visibility"><option>Private</option><option>Public</option></select></div>
+</div>
+</div>
+
+<button class="generate" onclick="generate()">✦ Generate My Mod Project</button>
 <div id="result"></div>
+<p class="note">Your creations deserve to become reality. MODFORGE.AI</p>
 </div>
-</section>
-
-<section id="pricing">
-<h2 class="section-title">Choose Your Power</h2>
-<p class="subtitle">Start free. Upgrade when you're ready.</p>
-<div class="prices">
-<div class="price">
-<h3>FREE</h3>
-<div class="amount">AED 0</div>
-<p>3 mods</p>
-<p>Basic creation workspace</p>
-<p>Public creations</p>
-<button class="btn" onclick="alert('Free plan selected!')">Get Started</button>
-</div>
-<div class="price featured">
-<h3>PRO ✦</h3>
-<div class="amount">AED 29<small>/month</small></div>
-<p>More mod creation</p>
-<p>Advanced tools</p>
-<p>Private projects</p>
-<button class="btn" onclick="alert('Pro plan coming soon!')">Choose Pro</button>
-</div>
-<div class="price">
-<h3>ULTIMATE</h3>
-<div class="amount">AED 59<small>/month</small></div>
-<p>Everything in Pro</p>
-<p>Premium creation tools</p>
-<p>Priority features</p>
-<button class="btn" onclick="alert('Ultimate plan coming soon!')">Choose Ultimate</button>
-</div>
-</div>
-</section>
+</main>
 
 <footer>
 <div class="logo">MODFORGE<span>.AI</span></div>
 <p style="margin-top:12px">Create Without Limits.</p>
-<p style="margin-top:15px;font-size:12px">© 2026 MODFORGE.AI. All rights reserved.</p>
+<p style="margin-top:12px">© 2026 MODFORGE.AI</p>
 </footer>
 
 <script>
+let selectedEdition="Java";
+let selectedMode="Simple";
+
+function edition(value,button){
+selectedEdition=value;
+document.querySelectorAll('.editions .choice').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+}
+
+function mode(value,button){
+selectedMode=value;
+document.querySelectorAll('.modes .choice').forEach(b=>b.classList.remove('active'));
+button.classList.add('active');
+document.getElementById('advanced').classList.toggle('show',value==="Advanced");
+}
+
 function generate(){
 const idea=document.getElementById('idea').value.trim();
 const result=document.getElementById('result');
-if(!idea){result.textContent="Please describe your Minecraft mod idea first.";return;}
-result.textContent="Your idea has been received! AI mod generation is coming soon. This is currently a visual demo.";
+
+if(!idea){
+result.style.display="block";
+result.innerHTML="<h3>Missing your idea!</h3>Please describe what you want to create.";
+return;
+}
+
+let details="";
+if(selectedMode==="Advanced"){
+details="<p><b>Damage:</b> "+document.getElementById('damage').value+"</p>"+
+"<p><b>Rarity:</b> "+document.getElementById('rarity').value+"</p>"+
+"<p><b>Ability:</b> "+document.getElementById('ability').value+"</p>"+
+"<p><b>Visibility:</b> "+document.getElementById('visibility').value+"</p>";
+}
+
+result.style.display="block";
+result.innerHTML="<h3>✦ Your Mod Project Brief</h3>"+
+"<p><b>Edition:</b> "+selectedEdition+"</p>"+
+"<p><b>Mode:</b> "+selectedMode+"</p>"+
+"<p><b>Version:</b> "+document.getElementById('version').value+"</p>"+
+"<p><b>Type:</b> "+document.getElementById('type').value+"</p>"+
+"<p><b>Your idea:</b> "+escapeHTML(idea)+"</p>"+details+
+"<p style='color:#c995ff;margin-top:15px'>Project brief created! Real AI generation and downloadable mod files will be connected in the next development stage.</p>";
+}
+
+function escapeHTML(value){
+return value.replace(/[&<>"']/g,function(c){
+return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
+});
 }
 </script>
 </body>

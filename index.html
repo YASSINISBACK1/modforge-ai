@@ -1,698 +1,506 @@
 
-<!-- MODFORGER AI - ADVANCED UPDATE -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MODFORGER AI</title>
+
 <style>
-#mf-update {
-  --bg:#11131b;
-  --panel:#1b1e2b;
-  --border:#303449;
-  --purple:#9b70ff;
-  --text:#f5f4ff;
-  --muted:#a5a7ba;
-  color:var(--text);
-  font-family:Arial,sans-serif;
-  max-width:1000px;
-  margin:auto;
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
 }
-#mf-update * {box-sizing:border-box}
-#mf-update .panel {
-  background:var(--panel);
-  border:1px solid var(--border);
-  border-radius:14px;
-  padding:18px;
-  margin:14px 0;
+
+body {
+  background: #080a12;
+  color: white;
 }
-#mf-update h2 {font-size:23px}
-#mf-update h3 {font-size:17px;margin-top:0}
-#mf-update p {color:var(--muted);line-height:1.5}
-#mf-update label {
-  display:block;
-  margin:15px 0 7px;
-  font-weight:600;
+
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 22px 7%;
+  border-bottom: 1px solid #222638;
+  position: sticky;
+  top: 0;
+  background: #080a12;
+  z-index: 10;
 }
-#mf-update input,
-#mf-update select,
-#mf-update textarea {
-  width:100%;
-  padding:12px;
-  border-radius:8px;
-  border:1px solid var(--border);
-  background:var(--bg);
-  color:white;
-  font-size:14px;
+
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  color: #a855f7;
+  letter-spacing: 1px;
 }
-#mf-update textarea {min-height:95px;resize:vertical}
-#mf-update button {
-  padding:11px 16px;
-  border:0;
-  border-radius:8px;
-  background:var(--purple);
-  color:white;
-  font-weight:bold;
-  cursor:pointer;
-  margin-top:12px;
+
+nav {
+  display: flex;
+  gap: 20px;
 }
-#mf-update button.secondary {
-  background:#34374b;
+
+nav button, .btn {
+  background: #171b2b;
+  color: white;
+  border: 1px solid #343b55;
+  padding: 11px 18px;
+  border-radius: 8px;
+  cursor: pointer;
 }
-#mf-update .hidden {display:none}
-#mf-update .grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
-  gap:14px;
+
+button:hover {
+  border-color: #a855f7;
+  color: #c084fc;
 }
-#mf-update .hint {font-size:12px;color:var(--muted)}
-#mf-update .option {
-  padding:13px;
-  background:var(--bg);
-  border:1px solid var(--border);
-  border-radius:9px;
-  margin-top:10px;
+
+main {
+  max-width: 1100px;
+  margin: auto;
+  padding: 55px 22px;
 }
-#mf-update .danger {color:#ff8b8b}
-#mf-update .success {color:#82e6ac}
+
+.hero {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.hero h1 {
+  font-size: clamp(38px, 7vw, 65px);
+  margin-bottom: 15px;
+}
+
+.hero span {
+  color: #a855f7;
+}
+
+.hero p {
+  color: #a5a9bb;
+}
+
+.panel {
+  background: #101422;
+  border: 1px solid #282e43;
+  border-radius: 15px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  margin-bottom: 20px;
+}
+
+label {
+  display: block;
+  color: #c3c7d7;
+  margin: 17px 0 8px;
+}
+
+input, select, textarea {
+  width: 100%;
+  background: #080c18;
+  border: 1px solid #343b55;
+  padding: 13px;
+  color: white;
+  border-radius: 8px;
+  outline: none;
+}
+
+textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+}
+
+.primary {
+  background: linear-gradient(90deg,#7c3aed,#a855f7);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 14px 20px;
+  cursor: pointer;
+  font-weight: bold;
+  width: 100%;
+  margin-top: 20px;
+}
+
+.primary:hover {
+  opacity: .85;
+  color: white;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  flex: 1;
+  padding: 12px;
+  background: #171b2b;
+  border: 1px solid #343b55;
+  color: white;
+  border-radius: 8px;
+  cursor: pointer;
+}
+
+.tab.active {
+  background: #6425a8;
+  border-color: #a855f7;
+}
+
+.hidden {
+  display: none !important;
+}
+
+#result {
+  color: #c084fc;
+  margin-top: 15px;
+  white-space: pre-wrap;
+}
+
+.feature {
+  padding: 16px;
+  background: #171b2b;
+  border-radius: 10px;
+}
+
+.feature h3 {
+  margin-bottom: 8px;
+  color: #c084fc;
+}
+
+.price {
+  font-size: 30px;
+  margin: 15px 0;
+  color: #c084fc;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #777;
+}
+
+@media(max-width:650px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  header {
+    padding: 18px;
+  }
+  nav {
+    gap: 5px;
+  }
+  nav button {
+    padding: 9px;
+  }
+}
 </style>
+</head>
 
-<div id="mf-update">
+<body>
 
-  <h2>MODFORGER AI</h2>
-  <p>Advanced Mod Creator</p>
+<header>
+  <div class="logo">MODFORGER AI</div>
+  <nav>
+    <button onclick="showPage('creator')">Create</button>
+    <button onclick="showPage('dashboard')">Dashboard</button>
+    <button onclick="showPage('pricing')">Pricing</button>
+  </nav>
+</header>
 
-  <!-- MOD TYPE -->
-  <section class="panel">
-    <h3>Mod Type</h3>
-    <label>Choose your mod type</label>
-    <select id="modType">
-      <option value="armor">Armor</option>
-      <option value="weapons">Weapons</option>
-      <option value="blocks">Blocks</option>
-      <option value="ores">Ores</option>
-      <option value="food">Food</option>
-      <option value="dimension">Dimension</option>
-      <option value="worldgen">World Generation</option>
-      <option value="custom">Custom Items</option>
-      <option value="collection">Collection / Set</option>
-      <option value="quests">Artifacts & Quests</option>
-      <option value="other">Other</option>
+<main>
+
+<section class="hero">
+  <h1>CREATE. <span>FORGE.</span> DOMINATE.</h1>
+  <p>Your Minecraft mod creation platform, powered by AI.</p>
+</section>
+
+<!-- CREATOR -->
+
+<section id="creator">
+
+<div class="panel">
+<h2>Mod Creator</h2>
+
+<div class="tabs">
+  <button class="tab active" id="basicTab"
+  onclick="setMode('basic')">Basic Mode</button>
+
+  <button class="tab" id="advancedTab"
+  onclick="setMode('advanced')">Advanced Mode</button>
+</div>
+
+<label>Mod Name</label>
+<input id="modName" placeholder="Example: Ultimate Armor">
+
+<label>Platform</label>
+<select id="platform" onchange="updateVersions()">
+  <option value="java">Minecraft Java Edition</option>
+  <option value="bedrock">Minecraft Bedrock Edition</option>
+</select>
+
+<div class="grid">
+  <div>
+    <label>Mod Loader</label>
+    <select id="loader" onchange="updateVersions()">
+      <option>Fabric</option>
+      <option>Forge</option>
+      <option>NeoForge</option>
+      <option>Paper</option>
+      <option>Bedrock Add-on</option>
     </select>
-  </section>
+  </div>
 
-  <!-- ARMOR -->
-  <section class="panel hidden" data-type="armor">
-    <h3>Armor Settings</h3>
-    <div class="grid">
-      <div>
-        <label>Defense Points</label>
-        <input type="number" value="20" min="0">
-      </div>
-      <div>
-        <label>Toughness</label>
-        <input type="number" value="10" min="0">
-      </div>
-      <div>
-        <label>Knockback Resistance (%)</label>
-        <input type="number" value="50" min="0" max="100">
-      </div>
-      <div>
-        <label>Durability</label>
-        <input type="number" value="1000" min="1">
-      </div>
-    </div>
-  </section>
+  <div>
+    <label>Minecraft Version</label>
+    <select id="version"></select>
+  </div>
+</div>
 
-  <!-- WEAPONS -->
-  <section class="panel hidden" data-type="weapons">
-    <h3>Weapon Settings</h3>
-    <label>Attack Damage</label>
-    <input type="number" value="10" min="0">
+<label>Mod Description</label>
+<textarea id="description"
+placeholder="Describe what your mod should do..."></textarea>
 
-    <label>Attack Speed</label>
-    <input type="number" value="1.6" min="0.1" step="0.1">
-    <p class="hint">Controls how quickly you can attack again.</p>
+<div id="advancedOptions" class="hidden">
 
-    <label>Durability</label>
-    <input type="number" value="1000" min="1">
-  </section>
+<h2 style="margin-top:25px">Advanced Settings</h2>
 
-  <!-- BLOCKS -->
-  <section class="panel hidden" data-type="blocks">
-    <h3>Block Settings</h3>
-    <label>Mining Level</label>
-    <select>
-      <option value="0">Wood</option>
-      <option value="1">Stone</option>
-      <option value="2">Iron</option>
-      <option value="3">Diamond</option>
-      <option value="4">Netherite</option>
-    </select>
-    <p class="hint">Determines which blocks your tool can successfully mine.</p>
+<label>Mod Category</label>
+<select id="category">
+  <option>Armor</option>
+  <option>Weapons</option>
+  <option>Mobs</option>
+  <option>Structures</option>
+  <option>World Generation</option>
+  <option>Magic</option>
+  <option>Technology</option>
+  <option>Custom Items</option>
+  <option>Quests and Artifacts</option>
+</select>
 
-    <label>Hardness</label>
-    <input type="number" value="3" min="0" step="0.1">
-  </section>
+<label>Generation Features</label>
+<select id="generation">
+  <option>Balanced</option>
+  <option>Overpowered</option>
+  <option>Custom Abilities</option>
+  <option>Custom World Generation</option>
+</select>
 
-  <!-- ORES -->
-  <section class="panel hidden" data-type="ores">
-    <h3>Ore Generation</h3>
-    <div class="grid">
-      <div>
-        <label>Minimum Vein Size</label>
-        <input type="number" value="2" min="1">
-      </div>
-      <div>
-        <label>Maximum Vein Size</label>
-        <input type="number" value="8" min="1">
-      </div>
-      <div>
-        <label>Minimum Y Level</label>
-        <input type="number" value="-64">
-      </div>
-      <div>
-        <label>Maximum Y Level</label>
-        <input type="number" value="64">
-      </div>
-    </div>
-  </section>
+<label>Artifact Distribution</label>
+<select id="distribution">
+  <option>Do not generate artifacts</option>
+  <option>Random world placement</option>
+  <option>Structures and dungeons</option>
+  <option>Custom quest locations</option>
+</select>
 
-  <!-- FOOD -->
-  <section class="panel hidden" data-type="food">
-    <h3>Food Settings</h3>
-    <label>Food Name</label>
-    <input placeholder="Enter food name">
-
-    <label>Nutrition</label>
-    <input type="number" value="8" min="0">
-
-    <label>Saturation</label>
-    <input type="number" value="1.2" min="0" step="0.1">
-    <!-- Special Effects intentionally removed -->
-  </section>
-
-  <!-- CUSTOM ITEMS -->
-  <section class="panel hidden" data-type="custom">
-    <h3>Custom Item Settings</h3>
-    <label>Item Name</label>
-    <input placeholder="Enter item name">
-
-    <label>Description</label>
-    <textarea placeholder="Describe your item"></textarea>
-    <!-- Special Ability intentionally removed -->
-  </section>
-
-  <!-- COLLECTION -->
-  <section class="panel hidden" data-type="collection">
-    <h3>Collection / Set Creator</h3>
-    <label>Collection Name</label>
-    <input placeholder="Example: NULL">
-
-    <label>Collection Theme</label>
-    <textarea placeholder="Describe the theme of your collection"></textarea>
-
-    <label>Items in Collection</label>
-    <textarea placeholder="Sword, armor, tools, materials, blocks..."></textarea>
-
-    <label>Connected Items</label>
-    <select>
-      <option>Yes - Items work together</option>
-      <option>No - Independent items</option>
-    </select>
-  </section>
-
-  <!-- DIMENSION -->
-  <section class="panel hidden" data-type="dimension">
-    <h3>Dimension Settings</h3>
-
-    <label>Environment</label>
-    <select id="environment">
-      <option value="overworld">Overworld-like</option>
-      <option value="nether">Nether-like</option>
-      <option value="end">End-like</option>
-      <option value="custom">Custom</option>
-    </select>
-
-    <div id="environmentCustom" class="hidden">
-      <div class="option">
-        <label>Custom Environment</label>
-        <textarea placeholder="Describe the appearance, colors, atmosphere, terrain and surroundings..."></textarea>
-      </div>
-      <button type="button" class="surprise" data-target="environmentCustom">
-        Surprise Me
-      </button>
-    </div>
-
-    <label>World Generation</label>
-    <select id="dimensionGen">
-      <option value="normal">Normal</option>
-      <option value="floating">Floating Islands</option>
-      <option value="caves">Caves</option>
-      <option value="custom">Custom</option>
-    </select>
-
-    <div id="dimensionGenCustom" class="hidden">
-      <label>Describe World Generation</label>
-      <textarea placeholder="Describe how the terrain, mountains, caves and structures should generate..."></textarea>
-      <button type="button" class="surprise" data-target="dimensionGenCustom">
-        Surprise Me
-      </button>
-    </div>
-
-    <label>Dimension Name</label>
-    <input placeholder="Enter dimension name">
-  </section>
-
-  <!-- WORLD GENERATION -->
-  <section class="panel hidden" data-type="worldgen">
-    <h3>World Generation Settings</h3>
-
-    <label>Generation Style</label>
-    <select id="worldStyle">
-      <option value="normal">Normal</option>
-      <option value="mountains">Mountains</option>
-      <option value="floating">Floating Islands</option>
-      <option value="underground">Underground</option>
-      <option value="custom">Custom</option>
-    </select>
-
-    <div id="worldCustom" class="hidden">
-      <label>Describe Your World</label>
-      <textarea placeholder="Describe exactly how you want your world to generate..."></textarea>
-      <button type="button" class="surprise" data-target="worldCustom">
-        Surprise Me
-      </button>
-    </div>
-
-    <label>Structure Generation</label>
-    <select>
-      <option>Normal</option>
-      <option>Rare</option>
-      <option>Frequent</option>
-      <option>Disabled</option>
-    </select>
-  </section>
-
-  <!-- QUEST SYSTEM -->
-  <section class="panel hidden" data-type="quests">
-    <h2>Artifacts & Quests</h2>
-    <p>Create mysterious artifacts, treasure hunts and multiplayer adventures.</p>
-
-    <h3>Artifact</h3>
-    <label>Artifact Name</label>
-    <input id="artifactName" value="Totem of NULL">
-
-    <label>Artifact Description</label>
-    <textarea id="artifactDescription" placeholder="Describe the artifact and its powers..."></textarea>
-
-    <label>Artifact Rarity</label>
-    <select>
-      <option>Legendary</option>
-      <option>Mythical</option>
-      <option>Rare</option>
-      <option>Common</option>
-    </select>
-
-    <h3>Hunt Difficulty</h3>
-    <select id="difficulty">
-      <option value="easy">Easy</option>
-      <option value="medium">Medium</option>
-      <option value="hard">Hard</option>
-      <option value="custom">Custom</option>
-    </select>
-
-    <div id="customDifficulty" class="hidden">
-      <label>Number of Clues</label>
-      <input type="number" value="6" min="1" max="100">
-
-      <label>Number of Quest Stages</label>
-      <input type="number" value="5" min="1" max="100">
-    </div>
-
-    <h3>First Clue Starting Location</h3>
-    <select>
-      <option>Spawn</option>
-      <option>Random Location</option>
-      <option>NPC</option>
-      <option>Creator's Custom Location</option>
-      <option>Surprise Me</option>
-    </select>
-
-    <h3>Quest Clue System</h3>
-    <label>Clue Types</label>
-    <select multiple size="5">
-      <option>Written Books</option>
-      <option>Hidden Messages</option>
-      <option>Maps</option>
-      <option>Coordinates</option>
-      <option>Puzzle Rooms</option>
-    </select>
-
-    <label>Possible Clue Locations</label>
-    <textarea placeholder="Ancient temples, abandoned villages, caves, castles, custom structures..."></textarea>
-
-    <h3>Protected Starting Lectern</h3>
-    <div class="option">
-      <p class="success">Protected Quest Lectern</p>
-      <label><input type="checkbox" checked> Cannot be destroyed</label>
-      <label><input type="checkbox" checked> Cannot be moved</label>
-      <label><input type="checkbox" checked> Book cannot be removed</label>
-      <label><input type="checkbox" checked> Protected from explosions</label>
-      <label><input type="checkbox" checked> Automatically restores if damaged</label>
-    </div>
-
-    <label>Book Unlock Condition</label>
-    <select>
-      <option>Unlock after artifact is found</option>
-      <option>Unlock after a specific quest stage</option>
-      <option>Never unlock</option>
-    </select>
-
-    <h3>AI Players</h3>
-    <label>Number of AI Players</label>
-    <input id="aiCount" type="number" min="0" max="100" value="10">
-    <p class="hint">Actual safe limits depend on server performance.</p>
-
-    <label>AI Player Behaviour</label>
-    <select multiple size="4">
-      <option>Explore the world</option>
-      <option>Discover clues</option>
-      <option>Interact with players</option>
-      <option>Compete for artifacts</option>
-    </select>
-
-    <h3>Multiplayer Rules</h3>
-    <label>Hunt Mode</label>
-    <select>
-      <option>Everyone</option>
-      <option>Solo</option>
-      <option>Teams</option>
-    </select>
-
-    <label>Artifact Copies</label>
-    <select>
-      <option>One</option>
-      <option>Multiple</option>
-    </select>
-
-    <label>Can players steal the artifact?</label>
-    <select>
-      <option>Yes</option>
-      <option>No</option>
-    </select>
-
-    <label>Can the artifact respawn?</label>
-    <select>
-      <option>Yes</option>
-      <option>No</option>
-    </select>
-
-    <h3>Player Participation</h3>
-    <label>Allow players to choose how to participate?</label>
-    <select>
-      <option>Yes</option>
-      <option>No - Everyone participates automatically</option>
-    </select>
-
-    <label>Player choices</label>
-    <select>
-      <option>Take the challenge or reveal the location</option>
-      <option>Challenge only</option>
-    </select>
-
-    <p class="hint">Location reveal, if enabled, must be private to the authorized creator. Never expose it in player-facing content.</p>
-
-    <h3>Server Events</h3>
-    <label>Artifact Discovery Announcement</label>
-    <input value="THE TOTEM HAS BEEN FOUND. NULL IS NOW AWAKE.">
-
-    <label>After Discovery</label>
-    <textarea placeholder="Describe what happens when the artifact is discovered..."></textarea>
-
-    <h3>Quest Tutorial</h3>
-    <label>Generate a video guide?</label>
-    <select>
-      <option>Yes</option>
-      <option>No</option>
-    </select>
-
-    <h3>Quest Preview</h3>
-    <p>Before generation, show the creator all clues, locations, structures, quest stages, rewards and artifact abilities.</p>
-
-    <label>Quest Reset</label>
-    <select>
-      <option>Allow administrators to reset</option>
-      <option>Do not allow reset</option>
-    </select>
-  </section>
-
-  <!-- OTHER -->
-  <section class="panel hidden" data-type="other">
-    <h3>Other Mod</h3>
-    <label>Describe what you want to create</label>
-    <textarea placeholder="Phones, computers, cameras, custom technology or anything else..."></textarea>
-  </section>
-
-  <!-- GENERATION BUTTON -->
-  <section class="panel">
-    <h3>Generate Your Mod</h3>
-    <p>Review your settings before sending them to the mod-generation engine.</p>
-    <button id="generateButton" type="button">Generate Mod</button>
-    <p id="generateStatus" aria-live="polite"></p>
-  </section>
-
-  <!-- CREATOR DASHBOARD -->
-  <section class="panel">
-    <h2>Creator Dashboard</h2>
-    <p>Private quest information and creator controls.</p>
-
-    <h3>Secret Quest Walkthrough</h3>
-    <p>Only the authenticated creator can access the complete solution.</p>
-
-    <button id="revealButton" type="button">
-      Reveal Location & Complete Walkthrough
-    </button>
-
-    <button id="hideButton" class="secondary hidden" type="button">
-      Hide Walkthrough
-    </button>
-
-    <div id="secretWalkthrough" class="hidden">
-      <h3 class="success">Private Creator Information</h3>
-      <div id="secretData"></div>
-    </div>
-
-    <p id="secretStatus" aria-live="polite"></p>
-  </section>
+<label>Additional Instructions</label>
+<textarea id="instructions"
+placeholder="Describe special abilities, crafting recipes, drops, quests..."></textarea>
 
 </div>
 
+<button class="primary" onclick="generateMod()">
+  FORGE MY MOD
+</button>
+
+<div id="result"></div>
+</div>
+
+</section>
+
+<!-- DASHBOARD -->
+
+<section id="dashboard" class="hidden">
+
+<div class="panel">
+<h2>Creator Dashboard</h2>
+<p>Your creations and private creator information.</p>
+
+<div class="grid" style="margin-top:20px">
+  <div class="feature">
+    <h3>My Mods</h3>
+    <p id="modCount">0 created</p>
+  </div>
+
+  <div class="feature">
+    <h3>Creator Account</h3>
+    <p>Demo dashboard</p>
+  </div>
+</div>
+</div>
+
+<div class="panel">
+<h2>Creator-Only Artifact Information</h2>
+<p>Private coordinates and dimension information are only available through an authenticated backend.</p>
+
+<button class="primary" onclick="revealLocation()">
+  REVEAL LOCATION
+</button>
+
+<div id="locationResult"></div>
+</div>
+
+</section>
+
+<!-- PRICING -->
+
+<section id="pricing" class="hidden">
+
+<h2>Choose Your Plan</h2>
+
+<div class="grid">
+
+<div class="panel">
+<h2>Free</h2>
+<div class="price">AED 0</div>
+<p>3 mods</p>
+<p>Basic mod creator</p>
+</div>
+
+<div class="panel">
+<h2>Pro</h2>
+<div class="price">AED 29</div>
+<p>More mod creation</p>
+<p>Advanced features</p>
+</div>
+
+<div class="panel">
+<h2>Ultimate</h2>
+<div class="price">AED 59</div>
+<p>Premium creation tools</p>
+<p>Advanced generation</p>
+</div>
+
+</div>
+</section>
+
+</main>
+
+<footer>
+MODFORGER AI © 2026 — Forge Your Imagination.
+</footer>
+
 <script>
-(() => {
-  const root = document.getElementById("mf-update");
-  if (!root) return;
 
-  const $ = id => root.querySelector("#" + id);
+let mode = "basic";
+let mods = [];
 
-  // Show settings for selected mod type.
-  function updateModType() {
-    const type = $("modType").value;
-    root.querySelectorAll("[data-type]").forEach(section => {
-      section.classList.toggle(
-        "hidden",
-        section.dataset.type !== type
-      );
-    });
+const javaVersions = [
+ "26.1","1.21.11","1.21.10","1.21.9",
+ "1.21.8","1.21.7","1.21.6","1.21.5",
+ "1.21.4","1.21.3","1.21.2","1.21.1",
+ "1.21","1.20.6","1.20.4","1.20.1",
+ "1.19.4","1.18.2","1.16.5"
+];
+
+const bedrockVersions = [
+ "Latest Stable","1.21.130","1.21.124",
+ "1.21.120","1.21.111","1.21.100",
+ "1.21.90","1.21.80","1.21.70",
+ "1.21.60","1.21.50"
+];
+
+function updateVersions() {
+  const platform = document.getElementById("platform").value;
+  const loader = document.getElementById("loader");
+  const version = document.getElementById("version");
+
+  if(platform === "bedrock") {
+    loader.value = "Bedrock Add-on";
+    loader.disabled = true;
+    version.innerHTML = bedrockVersions.map(v =>
+      `<option>${v}</option>`
+    ).join("");
+  } else {
+    loader.disabled = false;
+    version.innerHTML = javaVersions.map(v =>
+      `<option>${v}</option>`
+    ).join("");
+  }
+}
+
+function setMode(value) {
+  mode = value;
+
+  document.getElementById("advancedOptions")
+    .classList.toggle("hidden", value !== "advanced");
+
+  document.getElementById("basicTab")
+    .classList.toggle("active", value === "basic");
+
+  document.getElementById("advancedTab")
+    .classList.toggle("active", value === "advanced");
+}
+
+function showPage(page) {
+  ["creator","dashboard","pricing"].forEach(id => {
+    document.getElementById(id).classList.add("hidden");
+  });
+
+  document.getElementById(page).classList.remove("hidden");
+}
+
+function generateMod() {
+  const name = document.getElementById("modName").value.trim();
+  const description = document.getElementById("description").value.trim();
+
+  if(!name || !description) {
+    alert("Please enter a mod name and description.");
+    return;
   }
 
-  $("modType").addEventListener("change", updateModType);
-  updateModType();
-
-  // Custom environment and generation controls.
-  function connectSelect(selectId, value, targetId) {
-    const select = $(selectId);
-    const target = $(targetId);
-
-    function update() {
-      target.classList.toggle("hidden", select.value !== value);
-    }
-
-    select.addEventListener("change", update);
-    update();
-  }
-
-  connectSelect("environment", "custom", "environmentCustom");
-  connectSelect("dimensionGen", "custom", "dimensionGenCustom");
-  connectSelect("worldStyle", "custom", "worldCustom");
-
-  connectSelect("difficulty", "custom", "customDifficulty");
-
-  // Surprise Me text suggestions.
-  const surprises = {
-    environmentCustom: [
-      "A mysterious purple world with glowing blue forests, floating islands and crystal rivers.",
-      "A frozen dimension with giant ice mountains, ancient ruins and northern lights.",
-      "A beautiful alien world with giant mushrooms, glowing lakes and strange plants.",
-      "A dark volcanic dimension with ash storms, lava rivers and enormous black mountains."
-    ],
-    dimensionGenCustom: [
-      "Generate floating islands with huge caves beneath them and rare crystal mountains.",
-      "Generate massive underground caverns connected by natural bridges.",
-      "Generate enormous mountain ranges with hidden ancient temples.",
-      "Generate a world filled with giant forests, deep ravines and hidden structures."
-    ],
-    worldCustom: [
-      "Massive mountains, underground crystal caves, floating islands and giant forests.",
-      "A world with huge deserts, buried temples and enormous underground caverns.",
-      "A mysterious world with giant trees, deep oceans and hidden ruins.",
-      "Floating mountains, rare ore deposits and ancient abandoned cities."
-    ]
+  const mod = {
+    name,
+    description,
+    platform: document.getElementById("platform").value,
+    loader: document.getElementById("loader").value,
+    version: document.getElementById("version").value,
+    mode,
+    category: mode === "advanced" ?
+      document.getElementById("category").value : "Basic",
+    distribution: mode === "advanced" ?
+      document.getElementById("distribution").value : "None",
+    instructions: document.getElementById("instructions").value
   };
 
-  root.querySelectorAll(".surprise").forEach(button => {
-    button.addEventListener("click", () => {
-      const target = $(button.dataset.target);
-      const textarea = target.querySelector("textarea");
-      const options = surprises[button.dataset.target];
+  mods.push(mod);
 
-      if (!textarea || !options) return;
+  document.getElementById("modCount").textContent =
+    mods.length + " created";
 
-      textarea.value =
-        options[Math.floor(Math.random() * options.length)];
-    });
-  });
+  document.getElementById("result").textContent =
+    "Mod specification created!\n" +
+    "Name: " + name +
+    "\nPlatform: " + mod.platform +
+    "\nLoader: " + mod.loader +
+    "\nVersion: " + mod.version +
+    "\n\nConnect the AI generation backend to compile this into a real mod.";
 
-  // Collect ordinary public mod settings.
-  function collectSettings() {
-    const section = root.querySelector(
-      '[data-type="' + $("modType").value + '"]'
-    );
+  document.getElementById("modName").value = "";
+}
 
-    if (!section) return {};
+function revealLocation() {
+  const output = document.getElementById("locationResult");
 
-    const settings = {};
+  output.textContent =
+    "Creator authentication and private artifact data API are not connected yet. No coordinates are stored or revealed by this demo.";
+}
 
-    section.querySelectorAll("input, select, textarea").forEach((field, i) => {
-      if (!field.id && !field.name) return;
+updateVersions();
 
-      const key = field.name || field.id || "setting_" + i;
-
-      if (field.type === "checkbox") {
-        settings[key] = field.checked;
-      } else if (field.multiple) {
-        settings[key] = Array.from(field.selectedOptions).map(x => x.value);
-      } else {
-        settings[key] = field.value;
-      }
-    });
-
-    return settings;
-  }
-
-  // This endpoint must connect to your actual generation backend.
-  $("generateButton").addEventListener("click", async () => {
-    const status = $("generateStatus");
-    status.textContent = "Preparing mod settings...";
-
-    const payload = {
-      modType: $("modType").value,
-      settings: collectSettings()
-    };
-
-    try {
-      const response = await fetch("/api/mods/generate", {
-        method: "POST",
-        headers: {"Content-Type": "application/json"},
-        credentials: "same-origin",
-        body: JSON.stringify(payload)
-      });
-
-      if (!response.ok) {
-        throw new Error("Generation service is not connected yet.");
-      }
-
-      const result = await response.json();
-      status.textContent = result.message || "Generation request submitted.";
-    } catch (error) {
-      status.textContent =
-        "Backend not connected yet. Your settings are ready, but a real mod cannot be generated until the API is implemented.";
-    }
-  });
-
-  // Creator-only secret walkthrough.
-  // The server MUST authenticate the session and authorize the owner.
-  // Never put coordinates or solutions in this HTML or public JavaScript.
-  $("revealButton").addEventListener("click", async () => {
-    const status = $("secretStatus");
-    const button = $("revealButton");
-
-    status.textContent = "Checking creator access...";
-    button.disabled = true;
-
-    try {
-      const response = await fetch(
-        "/api/creator/quest-solution",
-        {
-          method: "GET",
-          credentials: "same-origin",
-          headers: {"Accept": "application/json"}
-        }
-      );
-
-      if (response.status === 401 || response.status === 403) {
-        throw new Error("Creator authentication required.");
-      }
-
-      if (!response.ok) {
-        throw new Error("Private walkthrough service is not connected.");
-      }
-
-      const data = await response.json();
-
-      // Render returned private data as text, never HTML.
-      const fields = [
-        ["Artifact", data.artifactName],
-        ["Dimension", data.dimension],
-        ["Final Coordinates", data.artifactCoordinates],
-        ["Starting Point", data.startingPoint],
-        ["Quest Sequence", data.questSequence],
-        ["Clue Locations", data.clueLocations],
-        ["Clue Solutions", data.clueSolutions],
-        ["Access Requirements", data.accessRequirements]
-      ];
-
-      const container = $("secretData");
-      container.replaceChildren();
-
-      fields.forEach(([label, value]) => {
-        if (value === undefined || value === null) return;
-
-        const heading = document.createElement("h4");
-        heading.textContent = label;
-
-        const content = document.createElement("p");
-        content.textContent =
-          typeof value === "string"
-            ? value
-            : JSON.stringify(value, null, 2);
-
-        container.append(heading, content);
-      });
-
-      $("secretWalkthrough").classList.remove("hidden");
-      $("hideButton").classList.remove("hidden");
-      button.classList.add("hidden");
-      status.textContent = "Private walkthrough loaded.";
-    } catch (error) {
-      status.textContent = error.message;
-    } finally {
-      button.disabled = false;
-    }
-  });
-
-  $("hideButton").addEventListener("click", () => {
-    $("secretData").replaceChildren();
-    $("secretWalkthrough").classList.add("hidden");
-    $("hideButton").classList.add("hidden");
-    $("revealButton").classList.remove("hidden");
-    $("secretStatus").textContent = "Walkthrough hidden.";
-  });
-
-})();
 </script>
+</body>
+</html>
+

@@ -4,46 +4,52 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MODFORGE.AI — AI Mod Creator</title>
+<title>MODFORGER AI</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
-body{background:#080910;color:#f5f3ff;font-family:Inter,Arial,sans-serif;min-height:100vh}
+body{background:#080910;color:#f5f3ff;font-family:Arial,sans-serif}
 nav{height:75px;border-bottom:1px solid #252337;display:flex;align-items:center;justify-content:space-between;padding:0 6%;background:#0c0c16}
-.logo{font-size:23px;font-weight:900;letter-spacing:-1px}
-.logo span{color:#ad65ff}
-nav a{color:#aaa;text-decoration:none;margin-left:25px;font-size:14px}
-nav a:hover{color:white}
-main{max-width:1100px;margin:auto;padding:65px 22px}
+.logo{font-size:23px;font-weight:900}
+.logo span,h1 span{color:#ad65ff}
+nav a{color:#aaa;text-decoration:none;margin-left:20px}
+main{max-width:1100px;margin:auto;padding:60px 22px}
 .heading{text-align:center;margin-bottom:40px}
 .tag{color:#c995ff;font-size:12px;letter-spacing:2px;font-weight:bold}
 h1{font-size:clamp(35px,6vw,55px);margin:15px 0}
-h1 span{color:#b46aff}
 .heading p{color:#999;line-height:1.7}
-.panel{background:#11111d;border:1px solid #302641;border-radius:17px;padding:30px;box-shadow:0 15px 60px #0005}
+.panel{background:#11111d;border:1px solid #302641;border-radius:17px;padding:30px}
 label{display:block;color:#d9d2e7;font-size:13px;font-weight:bold;margin:20px 0 9px}
-select,textarea,input{width:100%;background:#090a13;border:1px solid #353247;color:white;border-radius:9px;padding:14px;font-size:14px;outline:none}
-select:focus,textarea:focus,input:focus{border-color:#ad65ff}
+select,input,textarea{width:100%;background:#090a13;border:1px solid #353247;color:white;border-radius:9px;padding:14px;font-size:14px;outline:none}
+select:focus,input:focus,textarea:focus{border-color:#ad65ff}
 textarea{height:125px;resize:vertical;line-height:1.6}
 .editions,.modes{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}
 .choice{background:#0b0c15;border:1px solid #373147;border-radius:11px;padding:18px;cursor:pointer;text-align:left;color:white}
 .choice strong{display:block;font-size:15px;margin-bottom:7px}
 .choice small{color:#999;line-height:1.5}
-.choice.active{border-color:#b46aff;background:#241535;box-shadow:0 0 18px #9b4dff20}
+.choice.active{border-color:#b46aff;background:#241535}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.advanced{display:none;border-top:1px solid #302641;margin-top:25px;padding-top:5px}
+.version-search{margin-bottom:8px}
+.advanced{display:none;border-top:1px solid #302641;margin-top:25px;padding-top:10px}
 .advanced.show{display:block}
-button.generate{width:100%;margin-top:25px;padding:17px;border:0;border-radius:10px;background:linear-gradient(100deg,#7938d9,#bd69ff);color:white;font-weight:bold;font-size:16px;cursor:pointer}
-button.generate:hover{filter:brightness(1.15)}
-#result{display:none;margin-top:25px;padding:22px;background:#171326;border:1px solid #7044a0;border-radius:12px;line-height:1.7}
+.advanced h3{color:#c995ff;margin:15px 0}
+.generate{width:100%;margin-top:25px;padding:17px;border:0;border-radius:10px;background:linear-gradient(100deg,#7938d9,#bd69ff);color:white;font-weight:bold;font-size:16px;cursor:pointer}
+#result{display:none;margin-top:25px;padding:22px;background:#171326;border:1px solid #7044a0;border-radius:12px;line-height:1.8;overflow-wrap:anywhere}
 #result h3{color:#c995ff;margin-bottom:10px}
 .note{text-align:center;color:#777;font-size:12px;margin-top:18px}
-footer{text-align:center;color:#777;padding:35px;border-top:1px solid #252337;font-size:13px}
-@media(max-width:600px){nav{padding:0 5%}nav a{margin-left:10px;font-size:12px}.panel{padding:20px}.row{grid-template-columns:1fr}.editions,.modes{grid-template-columns:1fr}}
+.status{color:#a98acb;font-size:12px;margin-top:8px}
+footer{text-align:center;color:#777;padding:35px;border-top:1px solid #252337}
+@media(max-width:600px){
+nav{padding:0 5%}
+nav a{margin-left:8px;font-size:12px}
+.panel{padding:20px}
+.row,.editions,.modes{grid-template-columns:1fr}
+}
 </style>
 </head>
 <body>
+
 <nav>
-<div class="logo">MODFORGE<span>.AI</span></div>
+<div class="logo">MODFORGER<span>.AI</span></div>
 <div><a href="#creator">Creator</a><a href="#creator">My Mods</a></div>
 </nav>
 
@@ -51,134 +57,388 @@ footer{text-align:center;color:#777;padding:35px;border-top:1px solid #252337;fo
 <div class="heading">
 <div class="tag">✦ AI-POWERED MINECRAFT CREATION</div>
 <h1>Forge Your <span>Imagination.</span></h1>
-<p>Create Minecraft mods for Java and Bedrock.<br>From a simple idea to an advanced creation.</p>
+<p>Create Minecraft mods for Java and Bedrock.<br>
+From a simple idea to an advanced creation.</p>
 </div>
 
 <div class="panel" id="creator">
 <h2>✦ Create a New Mod</h2>
-<p style="color:#999;font-size:13px;margin-top:8px">First, tell us what kind of Minecraft creation you want.</p>
+<p style="color:#999;font-size:13px;margin-top:8px">
+Tell us what kind of Minecraft creation you want.
+</p>
 
 <label>1. Choose your Minecraft edition</label>
 <div class="editions">
 <button class="choice active" onclick="edition('Java',this)">
-<strong>☕ Java Edition</strong><small>Fabric, Forge and NeoForge</small>
+<strong>☕ Java Edition</strong>
+<small>Fabric, Forge, NeoForge and Paper</small>
 </button>
 <button class="choice" onclick="edition('Bedrock',this)">
-<strong>◆ Bedrock Edition</strong><small>Add-ons and behavior packs</small>
+<strong>◆ Bedrock Edition</strong>
+<small>Add-ons and behavior packs</small>
 </button>
 </div>
 
 <label>2. Choose your creation mode</label>
 <div class="modes">
 <button class="choice active" onclick="mode('Simple',this)">
-<strong>⚡ Simple Mode</strong><small>Describe your idea and get started.</small>
+<strong>⚡ Simple Mode</strong>
+<small>Describe your idea and get started.</small>
 </button>
 <button class="choice" onclick="mode('Advanced',this)">
-<strong>⚙ Advanced Mode</strong><small>Customize your creation in detail.</small>
+<strong>⚙ Advanced Mode</strong>
+<small>Customize your creation in detail.</small>
 </button>
 </div>
 
 <div class="row">
 <div>
 <label>3. Minecraft version</label>
+<input id="versionSearch" class="version-search"
+placeholder="Search versions..." oninput="filterVersions()">
 <select id="version">
-<option>1.21.11</option>
-<option>1.21.10</option>
-<option>1.21.8</option>
-<option>1.21.5</option>
-<option>1.20.1</option>
+<option>Loading versions...</option>
 </select>
+<p class="status" id="versionStatus">Loading version lists...</p>
 </div>
+
 <div>
-<label>4. Mod type</label>
-<select id="type">
-<option>Custom Items</option>
-<option>Weapons and Armor</option>
-<option>Mobs and Bosses</option>
-<option>Blocks and Ores</option>
-<option>Dimensions</option>
+<label>4. Minecraft loader / platform</label>
+<select id="loader"></select>
+<p class="status" id="loaderStatus"></p>
+</div>
+</div>
+
+<label>5. Mod type</label>
+<select id="type" onchange="updateAdvanced()">
+<option>Weapons</option>
+<option>Armor</option>
+<option>Mobs & Bosses</option>
+<option>Blocks</option>
+<option>Ores</option>
+<option>Food</option>
 <option>Technology</option>
+<option>Dimensions</option>
 <option>World Generation</option>
+<option>Custom Items</option>
 <option>Other</option>
 </select>
-</div>
-</div>
 
-<label>5. Describe your mod idea</label>
-<textarea id="idea" placeholder="Example: Create a legendary sword that summons lightning when I hit an enemy..."></textarea>
+<label>6. Describe your mod idea</label>
+<textarea id="idea" placeholder="Describe the Minecraft creation you want..."></textarea>
 
 <div class="advanced" id="advanced">
-<h3 style="margin-top:20px;color:#c995ff">Advanced Customization</h3>
+<h3>Advanced Customization</h3>
+<p style="color:#999;font-size:13px" id="advancedDescription">
+Settings customized for your mod type.
+</p>
+<div class="row" id="advancedFields"></div>
+
 <div class="row">
-<div><label>Damage</label><input id="damage" type="number" min="0" max="1000" value="20"></div>
-<div><label>Rarity</label><select id="rarity"><option>Common</option><option>Uncommon</option><option>Rare</option><option>Epic</option><option>Legendary</option></select></div>
-<div><label>Special ability</label><select id="ability"><option>None</option><option>Lightning</option><option>Fire</option><option>Teleportation</option><option>Healing</option><option>Explosion</option></select></div>
-<div><label>Project visibility</label><select id="visibility"><option>Private</option><option>Public</option></select></div>
+<div>
+<label>Project visibility</label>
+<select id="visibility">
+<option>Private</option>
+<option>Public</option>
+</select>
+</div>
 </div>
 </div>
 
-<button class="generate" onclick="generate()">✦ Generate My Mod Project</button>
+<button class="generate" onclick="generate()">
+✦ Generate My Mod Project
+</button>
+
 <div id="result"></div>
-<p class="note">Your creations deserve to become reality. MODFORGE.AI</p>
+<p class="note">Your creations deserve to become reality. MODFORGER AI</p>
 </div>
 </main>
 
 <footer>
-<div class="logo">MODFORGE<span>.AI</span></div>
+<div class="logo">MODFORGER<span>.AI</span></div>
 <p style="margin-top:12px">Create Without Limits.</p>
-<p style="margin-top:12px">© 2026 MODFORGE.AI</p>
+<p style="margin-top:12px">© 2026 MODFORGER AI</p>
 </footer>
 
 <script>
 let selectedEdition="Java";
 let selectedMode="Simple";
+let allVersions=[];
+
+const JAVA_URL =
+"https://piston-meta.mojang.com/mc/game/version_manifest_v2.json";
+
+const BEDROCK_URL =
+"https://raw.githubusercontent.com/WaypointStudios/minecraft-bedrock-versions/main/minecraft-bedrock-versions.json";
+
+const settings={
+"Weapons":[
+["Damage","number",20],
+["Attack Speed","number",4],
+["Durability","number",500],
+["Rarity","select",["Common","Uncommon","Rare","Epic","Legendary"]]
+],
+"Armor":[
+["Defense","number",10],
+["Durability","number",500],
+["Rarity","select",["Common","Uncommon","Rare","Epic","Legendary"]],
+["Special Ability","select",["None","Speed","Jump Boost","Protection"]]
+],
+"Mobs & Bosses":[
+["Health","number",100],
+["Movement Speed","number",1],
+["Attack Damage","number",10],
+["Special Ability","select",["None","Teleportation","Regeneration","Flying"]]
+],
+"Blocks":[
+["Hardness","number",3],
+["Blast Resistance","number",6],
+["Mining Level","select",["Wood","Stone","Iron","Diamond","Netherite"]]
+],
+"Ores":[
+["Generation Height","number",64],
+["Vein Size","number",8],
+["Rarity","select",["Common","Uncommon","Rare","Epic","Legendary"]]
+],
+"Food":[
+["Hunger Restoration","number",6],
+["Saturation","number",1],
+["Special Effect","select",["None","Speed","Strength","Regeneration"]]
+],
+"Technology":[
+["Power","number",100],
+["Energy Capacity","number",1000],
+["Functionality","select",["Generator","Storage","Machine","Transport"]]
+],
+"Dimensions":[
+["Environment","select",["Overworld","Nether-like","End-like","Custom"]],
+["World Generation","select",["Normal","Floating Islands","Flat","Custom"]],
+["Special Features","select",["None","Custom Biomes","Special Structures"]]
+],
+"World Generation":[
+["Generation Type","select",["Normal","Floating Islands","Underground","Custom"]],
+["Biome Type","select",["Forest","Desert","Snow","Custom"]],
+["Structure Generation","select",["Enabled","Disabled"]]
+],
+"Custom Items":[
+["Rarity","select",["Common","Uncommon","Rare","Epic","Legendary"]],
+["Durability","number",500],
+["Special Ability","select",["None","Speed","Healing","Teleportation"]]
+],
+"Other":[
+["Rarity","select",["Common","Uncommon","Rare","Epic","Legendary"]],
+["Custom Setting","text",""]
+]
+};
+
+async function loadVersions(){
+const status=document.getElementById("versionStatus");
+const dropdown=document.getElementById("version");
+
+try{
+let data;
+
+if(selectedEdition==="Java"){
+const response=await fetch(JAVA_URL);
+if(!response.ok) throw new Error("Java version list unavailable");
+data=await response.json();
+
+allVersions=data.versions
+.filter(v=>["release","old_beta","old_alpha"].includes(v.type))
+.map(v=>v.id);
+
+}else{
+const response=await fetch(BEDROCK_URL);
+if(!response.ok) throw new Error("Bedrock version list unavailable");
+data=await response.json();
+
+allVersions=data.versions.map(v=>v.value);
+}
+
+renderVersions();
+status.textContent=allVersions.length+" versions loaded.";
+}catch(error){
+allVersions=[];
+dropdown.innerHTML="<option value=''>Could not load versions</option>";
+status.textContent="Version list unavailable. Check your internet connection and try again.";
+}
+}
+
+function renderVersions(){
+const dropdown=document.getElementById("version");
+const search=document.getElementById("versionSearch").value.toLowerCase();
+const filtered=allVersions.filter(v=>v.toLowerCase().includes(search));
+
+dropdown.innerHTML="";
+
+if(!filtered.length){
+dropdown.innerHTML="<option>No matching versions</option>";
+return;
+}
+
+filtered.forEach(v=>{
+const option=document.createElement("option");
+option.value=v;
+option.textContent=v;
+dropdown.appendChild(option);
+});
+}
+
+function filterVersions(){
+renderVersions();
+}
 
 function edition(value,button){
 selectedEdition=value;
-document.querySelectorAll('.editions .choice').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
+document.querySelectorAll(".editions .choice")
+.forEach(b=>b.classList.remove("active"));
+button.classList.add("active");
+
+document.getElementById("versionSearch").value="";
+updateLoaders();
+loadVersions();
+}
+
+function updateLoaders(){
+const loader=document.getElementById("loader");
+const status=document.getElementById("loaderStatus");
+
+loader.innerHTML="";
+
+const options=selectedEdition==="Java"
+?["Fabric","Forge","NeoForge","Paper"]
+:["Bedrock Add-ons"];
+
+options.forEach(name=>{
+const option=document.createElement("option");
+option.value=name;
+option.textContent=name;
+loader.appendChild(option);
+});
+
+status.textContent=selectedEdition==="Java"
+?"Paper is server software, not a traditional mod loader."
+:"Bedrock uses add-ons instead of Java loaders.";
 }
 
 function mode(value,button){
 selectedMode=value;
-document.querySelectorAll('.modes .choice').forEach(b=>b.classList.remove('active'));
-button.classList.add('active');
-document.getElementById('advanced').classList.toggle('show',value==="Advanced");
+
+document.querySelectorAll(".modes .choice")
+.forEach(b=>b.classList.remove("active"));
+
+button.classList.add("active");
+
+document.getElementById("advanced").classList.toggle("show",value==="Advanced");
+
+updateAdvanced();
+}
+
+function updateAdvanced(){
+const type=document.getElementById("type").value;
+const container=document.getElementById("advancedFields");
+const description=document.getElementById("advancedDescription");
+
+container.innerHTML="";
+
+description.textContent="Settings customized for "+type+".";
+
+if(selectedMode!=="Advanced") return;
+
+settings[type].forEach((setting,index)=>{
+const [name,type,value]=setting;
+const wrapper=document.createElement("div");
+
+const label=document.createElement("label");
+label.textContent=name;
+
+let input;
+
+if(type==="select"){
+input=document.createElement("select");
+value.forEach(item=>{
+const option=document.createElement("option");
+option.value=item;
+option.textContent=item;
+input.appendChild(option);
+});
+}else{
+input=document.createElement("input");
+input.type=type;
+if(value!=="") input.value=value;
+if(type==="number"){
+input.min="0";
+input.max="1000000";
+}
+}
+
+input.id="setting"+index;
+wrapper.appendChild(label);
+wrapper.appendChild(input);
+container.appendChild(wrapper);
+});
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,function(c){
+return {
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#39;"
+}[c];
+});
 }
 
 function generate(){
-const idea=document.getElementById('idea').value.trim();
-const result=document.getElementById('result');
+const idea=document.getElementById("idea").value.trim();
+const result=document.getElementById("result");
+const version=document.getElementById("version").value;
+const loader=document.getElementById("loader").value;
+const type=document.getElementById("type").value;
 
 if(!idea){
 result.style.display="block";
-result.innerHTML="<h3>Missing your idea!</h3>Please describe what you want to create.";
+result.innerHTML="<h3>Missing your idea!</h3>Please describe your creation.";
+return;
+}
+
+if(!version || !allVersions.includes(version)){
+result.style.display="block";
+result.innerHTML="<h3>Choose a version</h3>Please select a valid Minecraft version.";
 return;
 }
 
 let details="";
+
 if(selectedMode==="Advanced"){
-details="<p><b>Damage:</b> "+document.getElementById('damage').value+"</p>"+
-"<p><b>Rarity:</b> "+document.getElementById('rarity').value+"</p>"+
-"<p><b>Ability:</b> "+document.getElementById('ability').value+"</p>"+
-"<p><b>Visibility:</b> "+document.getElementById('visibility').value+"</p>";
+settings[type].forEach((setting,index)=>{
+const value=document.getElementById("setting"+index).value;
+details+="<p><b>"+escapeHTML(setting[0])+":</b> "+escapeHTML(value)+"</p>";
+});
+
+details+="<p><b>Visibility:</b> "+
+escapeHTML(document.getElementById("visibility").value)+"</p>";
 }
 
 result.style.display="block";
-result.innerHTML="<h3>✦ Your Mod Project Brief</h3>"+
+result.innerHTML=
+"<h3>✦ Your Mod Project Brief</h3>"+
 "<p><b>Edition:</b> "+selectedEdition+"</p>"+
+"<p><b>Version:</b> "+escapeHTML(version)+"</p>"+
+"<p><b>Loader / Platform:</b> "+escapeHTML(loader)+"</p>"+
 "<p><b>Mode:</b> "+selectedMode+"</p>"+
-"<p><b>Version:</b> "+document.getElementById('version').value+"</p>"+
-"<p><b>Type:</b> "+document.getElementById('type').value+"</p>"+
-"<p><b>Your idea:</b> "+escapeHTML(idea)+"</p>"+details+
-"<p style='color:#c995ff;margin-top:15px'>Project brief created! Real AI generation and downloadable mod files will be connected in the next development stage.</p>";
+"<p><b>Mod Type:</b> "+escapeHTML(type)+"</p>"+
+"<p><b>Your Idea:</b> "+escapeHTML(idea)+"</p>"+
+details+
+"<p style='color:#c995ff;margin-top:15px'>Your project brief is ready!</p>"+
+"<p style='color:#999;font-size:12px'>Actual AI generation and downloadable mod files still need to be connected.</p>";
 }
 
-function escapeHTML(value){
-return value.replace(/[&<>"']/g,function(c){
-return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];
-});
-}
+updateLoaders();
+updateAdvanced();
+loadVersions();
 </script>
 </body>
 </html>

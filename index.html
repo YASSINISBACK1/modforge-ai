@@ -35,12 +35,15 @@ header {
   font-size: 25px;
   font-weight: 900;
   color: #a855f7;
-  letter-spacing: 1px;
 }
 
 nav {
   display: flex;
-  gap: 20px;
+  gap: 10px;
+}
+
+button {
+  cursor: pointer;
 }
 
 nav button, .btn {
@@ -49,7 +52,6 @@ nav button, .btn {
   border: 1px solid #343b55;
   padding: 11px 18px;
   border-radius: 8px;
-  cursor: pointer;
 }
 
 button:hover {
@@ -126,10 +128,9 @@ textarea {
   border: none;
   border-radius: 8px;
   padding: 14px 20px;
-  cursor: pointer;
-  font-weight: bold;
   width: 100%;
   margin-top: 20px;
+  font-weight: bold;
 }
 
 .primary:hover {
@@ -150,7 +151,6 @@ textarea {
   border: 1px solid #343b55;
   color: white;
   border-radius: 8px;
-  cursor: pointer;
 }
 
 .tab.active {
@@ -195,12 +195,11 @@ footer {
   .grid {
     grid-template-columns: 1fr;
   }
+
   header {
     padding: 18px;
   }
-  nav {
-    gap: 5px;
-  }
+
   nav button {
     padding: 9px;
   }
@@ -226,11 +225,11 @@ footer {
   <p>Your Minecraft mod creation platform, powered by AI.</p>
 </section>
 
-<!-- CREATOR -->
+<!-- MOD CREATOR -->
 
 <section id="creator">
-
 <div class="panel">
+
 <h2>Mod Creator</h2>
 
 <div class="tabs">
@@ -268,26 +267,35 @@ footer {
   </div>
 </div>
 
+<!-- CATEGORY NOW AVAILABLE IN BOTH MODES -->
+
+<label>Mod Category</label>
+<select id="category">
+  <option value="Armor">Armor</option>
+  <option value="Weapons">Weapons</option>
+  <option value="Tools">Tools</option>
+  <option value="Mobs">Mobs</option>
+  <option value="Structures">Structures</option>
+  <option value="World Generation">World Generation</option>
+  <option value="Magic">Magic</option>
+  <option value="Technology">Technology</option>
+  <option value="Custom Items">Custom Items</option>
+  <option value="Quests and Artifacts">Quests and Artifacts</option>
+  <option value="Food and Farming">Food and Farming</option>
+  <option value="Decoration">Decoration</option>
+  <option value="Dimensions">Dimensions</option>
+  <option value="Other">Other</option>
+</select>
+
 <label>Mod Description</label>
 <textarea id="description"
 placeholder="Describe what your mod should do..."></textarea>
 
+<!-- ADVANCED SETTINGS -->
+
 <div id="advancedOptions" class="hidden">
 
 <h2 style="margin-top:25px">Advanced Settings</h2>
-
-<label>Mod Category</label>
-<select id="category">
-  <option>Armor</option>
-  <option>Weapons</option>
-  <option>Mobs</option>
-  <option>Structures</option>
-  <option>World Generation</option>
-  <option>Magic</option>
-  <option>Technology</option>
-  <option>Custom Items</option>
-  <option>Quests and Artifacts</option>
-</select>
 
 <label>Generation Features</label>
 <select id="generation">
@@ -312,195 +320,14 @@ placeholder="Describe special abilities, crafting recipes, drops, quests..."></t
 </div>
 
 <button class="primary" onclick="generateMod()">
-  FORGE MY MOD
+FORGE MY MOD
 </button>
 
 <div id="result"></div>
-</div>
 
+</div>
 </section>
 
 <!-- DASHBOARD -->
 
-<section id="dashboard" class="hidden">
-
-<div class="panel">
-<h2>Creator Dashboard</h2>
-<p>Your creations and private creator information.</p>
-
-<div class="grid" style="margin-top:20px">
-  <div class="feature">
-    <h3>My Mods</h3>
-    <p id="modCount">0 created</p>
-  </div>
-
-  <div class="feature">
-    <h3>Creator Account</h3>
-    <p>Demo dashboard</p>
-  </div>
-</div>
-</div>
-
-<div class="panel">
-<h2>Creator-Only Artifact Information</h2>
-<p>Private coordinates and dimension information are only available through an authenticated backend.</p>
-
-<button class="primary" onclick="revealLocation()">
-  REVEAL LOCATION
-</button>
-
-<div id="locationResult"></div>
-</div>
-
-</section>
-
-<!-- PRICING -->
-
-<section id="pricing" class="hidden">
-
-<h2>Choose Your Plan</h2>
-
-<div class="grid">
-
-<div class="panel">
-<h2>Free</h2>
-<div class="price">AED 0</div>
-<p>3 mods</p>
-<p>Basic mod creator</p>
-</div>
-
-<div class="panel">
-<h2>Pro</h2>
-<div class="price">AED 29</div>
-<p>More mod creation</p>
-<p>Advanced features</p>
-</div>
-
-<div class="panel">
-<h2>Ultimate</h2>
-<div class="price">AED 59</div>
-<p>Premium creation tools</p>
-<p>Advanced generation</p>
-</div>
-
-</div>
-</section>
-
-</main>
-
-<footer>
-MODFORGER AI © 2026 — Forge Your Imagination.
-</footer>
-
-<script>
-
-let mode = "basic";
-let mods = [];
-
-const javaVersions = [
- "26.1","1.21.11","1.21.10","1.21.9",
- "1.21.8","1.21.7","1.21.6","1.21.5",
- "1.21.4","1.21.3","1.21.2","1.21.1",
- "1.21","1.20.6","1.20.4","1.20.1",
- "1.19.4","1.18.2","1.16.5"
-];
-
-const bedrockVersions = [
- "Latest Stable","1.21.130","1.21.124",
- "1.21.120","1.21.111","1.21.100",
- "1.21.90","1.21.80","1.21.70",
- "1.21.60","1.21.50"
-];
-
-function updateVersions() {
-  const platform = document.getElementById("platform").value;
-  const loader = document.getElementById("loader");
-  const version = document.getElementById("version");
-
-  if(platform === "bedrock") {
-    loader.value = "Bedrock Add-on";
-    loader.disabled = true;
-    version.innerHTML = bedrockVersions.map(v =>
-      `<option>${v}</option>`
-    ).join("");
-  } else {
-    loader.disabled = false;
-    version.innerHTML = javaVersions.map(v =>
-      `<option>${v}</option>`
-    ).join("");
-  }
-}
-
-function setMode(value) {
-  mode = value;
-
-  document.getElementById("advancedOptions")
-    .classList.toggle("hidden", value !== "advanced");
-
-  document.getElementById("basicTab")
-    .classList.toggle("active", value === "basic");
-
-  document.getElementById("advancedTab")
-    .classList.toggle("active", value === "advanced");
-}
-
-function showPage(page) {
-  ["creator","dashboard","pricing"].forEach(id => {
-    document.getElementById(id).classList.add("hidden");
-  });
-
-  document.getElementById(page).classList.remove("hidden");
-}
-
-function generateMod() {
-  const name = document.getElementById("modName").value.trim();
-  const description = document.getElementById("description").value.trim();
-
-  if(!name || !description) {
-    alert("Please enter a mod name and description.");
-    return;
-  }
-
-  const mod = {
-    name,
-    description,
-    platform: document.getElementById("platform").value,
-    loader: document.getElementById("loader").value,
-    version: document.getElementById("version").value,
-    mode,
-    category: mode === "advanced" ?
-      document.getElementById("category").value : "Basic",
-    distribution: mode === "advanced" ?
-      document.getElementById("distribution").value : "None",
-    instructions: document.getElementById("instructions").value
-  };
-
-  mods.push(mod);
-
-  document.getElementById("modCount").textContent =
-    mods.length + " created";
-
-  document.getElementById("result").textContent =
-    "Mod specification created!\n" +
-    "Name: " + name +
-    "\nPlatform: " + mod.platform +
-    "\nLoader: " + mod.loader +
-    "\nVersion: " + mod.version +
-    "\n\nConnect the AI generation backend to compile this into a real mod.";
-
-  document.getElementById("modName").value = "";
-}
-
-function revealLocation() {
-  const output = document.getElementById("locationResult");
-
-  output.textContent =
-    "Creator authentication and private artifact data API are not connected yet. No coordinates are stored or revealed by this demo.";
-}
-
-updateVersions();
-
-</script>
-</body>
-</html>
-
+<section
